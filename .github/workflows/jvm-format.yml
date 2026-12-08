@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   apply:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/maintenance/jvm-format-20261208'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/maintenance/jvm-format-20261208') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'maintenance/jvm-format-20261208')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -17,6 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          ref: maintenance/jvm-format-20261208
           persist-credentials: true
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
         with:
